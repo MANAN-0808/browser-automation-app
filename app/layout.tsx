@@ -1,13 +1,6 @@
-import {
-  ClerkProvider,
-  Show,
-  SignInButton,
-  SignUpButton,
-  UserButton,
-} from "@clerk/nextjs"
+import { ClerkProvider } from "@clerk/nextjs"
 import { shadcn } from "@clerk/ui/themes"
 import { Geist, Geist_Mono } from "next/font/google"
-import { Suspense } from "react"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -40,25 +33,6 @@ export default function RootLayout({
       <body>
         <ClerkProvider appearance={{ theme: shadcn }}>
           <ThemeProvider>
-            <header className="flex h-16 items-center justify-end gap-4 border-b px-6">
-              <Suspense>
-                <Show when="signed-out">
-                  <SignInButton>
-                    <button className="text-sm font-medium text-foreground hover:underline cursor-pointer">
-                      Sign in
-                    </button>
-                  </SignInButton>
-                  <SignUpButton>
-                    <button className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 cursor-pointer">
-                      Sign up
-                    </button>
-                  </SignUpButton>
-                </Show>
-                <Show when="signed-in">
-                  <UserButton />
-                </Show>
-              </Suspense>
-            </header>
             {children}
             <Toaster />
           </ThemeProvider>
