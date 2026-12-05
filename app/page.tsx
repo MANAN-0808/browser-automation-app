@@ -1,8 +1,8 @@
-import { UserButton } from "@clerk/nextjs"
+import { OrganizationSwitcher, UserButton } from "@clerk/nextjs"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh items-start justify-start p-6">
+    <div className="flex min-h-svh flex-col items-start justify-start gap-4 p-6">
       <UserButton
         userProfileProps={{
           appearance: {
@@ -13,6 +13,7 @@ export default function Page() {
           },
         }}
       />
+      <OrganizationSwitcher hidePersonal />
     </div>
   )
 }
