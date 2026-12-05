@@ -1,1 +1,1 @@
-@AGENTS.md
+C:/Users/mp779/OneDrive/Desktop/relay/browser-automation/AGENTS.md
