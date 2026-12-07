@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation"
+import { WorkflowShell } from "@/features/workflows/components/workflow-shell"
 
 export default async function WorkflowPage({
   params,
@@ -7,9 +7,5 @@ export default async function WorkflowPage({
 }) {
   const { id } = await params
 
-  return (
-    <div className="flex flex-1 flex-col p-6">
-      <p className="text-sm text-muted-foreground"> {id}</p>
-    </div>
-  )
+  return <WorkflowShell workflowId={id} />
 }
