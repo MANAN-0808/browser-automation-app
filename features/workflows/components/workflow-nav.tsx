@@ -1,6 +1,8 @@
 "use client"
 
 import { Plus, Workflow as WorkflowIcon } from "lucide-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useTransition } from "react"
 
 import {
@@ -22,6 +24,27 @@ import {
 import { generateSlug } from "@/features/workflows/lib/generate-slug"
 import type { Workflow } from "@/lib/db/schema"
 
+function WorkflowMenuItems({
+  workflows,
+  pathname,
+}: {
+  workflows: Workflow[]
+  pathname: string
+}) {
+  return workflows.map((workflow) => {
+    const href = `/workflows/${workflow.id}`
+    return (
+      <SidebarMenuItem key={workflow.id}>
+        <SidebarMenuButton asChild isActive={pathname === href}>
+          <Link href={href}>
+            <span>{workflow.name}</span>
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    )
+  })
+}
+
 export function WorkflowNav({
   workflows,
   createWorkflowAction,
@@ -30,6 +53,7 @@ export function WorkflowNav({
   createWorkflowAction: (name: string) => Promise<void>
 }) {
   const { state } = useSidebar()
+  const pathname = usePathname()
   const [isPending, startTransition] = useTransition()
 
   function handleCreateWorkflow() {
@@ -62,13 +86,10 @@ export function WorkflowNav({
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarSeparator className="mt-1 mb-2" />
-                    {workflows.map((workflow) => (
-                      <SidebarMenuItem key={workflow.id}>
-                        <SidebarMenuButton>
-                          <span>{workflow.name}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
+                    <WorkflowMenuItems
+                      workflows={workflows}
+                      pathname={pathname}
+                    />
                   </SidebarMenu>
                 </PopoverContent>
               </Popover>
@@ -94,13 +115,7 @@ export function WorkflowNav({
 
       <SidebarGroupContent className="mt-2">
         <SidebarMenu className="gap-y-0.5">
-          {workflows.map((workflow) => (
-            <SidebarMenuItem key={workflow.id}>
-              <SidebarMenuButton>
-                <span>{workflow.name}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          <WorkflowMenuItems workflows={workflows} pathname={pathname} />
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
