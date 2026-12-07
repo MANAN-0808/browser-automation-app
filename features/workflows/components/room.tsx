@@ -1,5 +1,6 @@
 "use client";
 
+import { Spinner } from "@/components/ui/spinner";
 import { LiveMap, LiveObject } from "@liveblocks/client";
 import {
   ClientSideSuspense,
@@ -32,7 +33,9 @@ export function Room({
           ]),
         }}
       >
-        <ClientSideSuspense fallback={<div>Loading…</div>}>
+        <ClientSideSuspense fallback={<div className="flex min-h-svh items-center justify-center">
+          <Spinner className="size-6 text-muted-foreground"/>
+        </div>}>
           {children}
         </ClientSideSuspense>
       </RoomProvider>

@@ -21,6 +21,9 @@ export async function AppSidebar() {
         <div className="flex items-center justify-between gap-2 px-1 py-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
           <div className="min-w-0 group-data-[collapsible=icon]:hidden">
             <OrganizationSwitcher
+             afterCreateOrganizationUrl="/"
+             afterSelectOrganizationUrl="/"
+             afterLeaveOrganizationUrl="/"
               hidePersonal
               appearance={{
                 elements: {
