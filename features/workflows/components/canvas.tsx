@@ -10,20 +10,27 @@ import {
   useNodesState,
   type Connection,
   type Edge,
-  type Node,
+  type NodeTypes,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
 import { useCallback, useEffect, useRef } from "react"
-
 import { saveWorkflowGraphAction } from "@/features/workflows/actions"
 import type { WorkflowGraph } from "@/features/workflows/data"
+import type { StepNodeType } from "@/features/workflows/nodes/node-registry"
+import { StepNode } from "@/features/workflows/nodes/step-node"
 
-const defaultNodes: Node[] = [
-  { id: "1", position: { x: 0, y: 0 }, data: { label: "Node 1" } },
-  { id: "2", position: { x: 0, y: 100 }, data: { label: "Node 2" } },
+const nodeTypes: NodeTypes = { step: StepNode }
+
+const defaultNodes: StepNodeType[] = [
+  {
+    id: "start",
+    type: "step",
+    position: { x: 0, y: 0 },
+    data: { type: "start", kind: "trigger", title: "Start", values: {} },
+  },
 ]
 
-const defaultEdges: Edge[] = [{ id: "e1-2", source: "1", target: "2" }]
+const defaultEdges: Edge[] = []
 
 export function Canvas({
   workflowId,
@@ -73,6 +80,7 @@ export function Canvas({
   return (
     <div className="size-full">
       <ReactFlow
+      nodeTypes={nodeTypes}
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}

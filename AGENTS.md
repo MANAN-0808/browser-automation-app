@@ -17,3 +17,7 @@ Derive database types from the Drizzle schema - never hand-write custom or parti
 
 This project has Trigger.dev agent skills installed in `.agents/skills/`. Before writing or changing Trigger.dev code (background tasks, scheduled tasks, realtime, or chat.agent AI agents), load the most relevant skill: `trigger-authoring-tasks`, `trigger-authoring-chat-agent`, `trigger-chat-agent-advanced`, `trigger-getting-started`, `trigger-cost-savings`.
 <!-- TRIGGER.DEV SKILLS END -->
+
+# React Flow
+
+Do not rely on training data for React Flow (`@xyflow/react`) APIs, components, or usage. Before writing or changing React Flow code, always search and reference `https://reactflow.dev/llms.txt`.
