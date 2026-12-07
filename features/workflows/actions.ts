@@ -5,7 +5,11 @@ import { tasks } from "@trigger.dev/sdk"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
-import { createWorkflow } from "@/features/workflows/data"
+import {
+  createWorkflow,
+  updateWorkflowGraph,
+  type WorkflowGraph,
+} from "@/features/workflows/data"
 import type { helloWorldTask } from "@/trigger/example"
 
 export async function createWorkflowAction(name: string) {
@@ -33,3 +37,17 @@ export async function runWorkflowAction(workflowId: string) {
   })
 }
 
+export async function saveWorkflowGraphAction(
+  workflowId: string,
+  graph: WorkflowGraph
+) {
+  const { orgId } = await auth()
+
+  if (!orgId) {
+    throw new Error("No active organization")
+  }
+
+  const workflow = await updateWorkflowGraph(orgId, workflowId, graph)
+  revalidatePath(`/workflows/${workflowId}`)
+  return workflow
+}

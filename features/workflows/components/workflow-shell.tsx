@@ -3,17 +3,23 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable"
+import { Canvas } from "@/features/workflows/components/canvas"
 import { RightSidebar } from "@/features/workflows/components/right-sidebar"
+import type { WorkflowGraph } from "@/features/workflows/data"
 
-export function WorkflowShell({ workflowId }: { workflowId: string }) {
+export function WorkflowShell({
+  workflowId,
+  initialGraph,
+}: {
+  workflowId: string
+  initialGraph: WorkflowGraph | null
+}) {
   return (
     <ResizablePanelGroup orientation="horizontal" className="size-full">
       <ResizablePanel minSize="30rem">
         <ResizablePanelGroup orientation="vertical">
           <ResizablePanel minSize="18rem">
-            <div className="flex size-full items-center justify-center p-4 text-sm text-muted-foreground">
-              Canvas
-            </div>
+            <Canvas workflowId={workflowId} initialGraph={initialGraph} />
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize="8rem" minSize="6rem">
