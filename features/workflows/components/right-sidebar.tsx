@@ -1,7 +1,9 @@
 "use client"
 
+import { useReactFlow } from "@xyflow/react"
 import { useState } from "react"
 import { MoreHorizontal, Play, Trash2 } from "lucide-react"
+import { toast } from "sonner"
 
 import {
   Accordion,
@@ -158,9 +160,44 @@ const definitions = Object.values(nodeRegistry)
 
 // The Toolbar tab: a button per node type that adds it to the canvas.
 function Palette() {
+  const { getNodes, addNodes, screenToFlowPosition } =
+    useReactFlow<StepNodeType>()
+
   const add = (type: NodeType) => {
-    // TODO: add the clicked node to the canvas (one trigger max).
-    void type
+    const def = nodeRegistry[type]
+    const existingNodes = getNodes()
+
+    if (
+      def.kind === "trigger" &&
+      existingNodes.some((node) => node.data.kind === "trigger")
+    ) {
+      toast.error("Only one trigger node is allowed")
+      return
+    }
+
+    const sameTypeCount = existingNodes.filter(
+      (node) => node.data.type === type
+    ).length
+    const title =
+      sameTypeCount === 0 ? def.label : `${def.label} ${sameTypeCount + 1}`
+
+    const rect = document.querySelector(".react-flow")?.getBoundingClientRect()
+    const position = screenToFlowPosition({
+      x: rect ? rect.left + rect.width / 2 : window.innerWidth / 2,
+      y: rect ? rect.top + rect.height / 2 : window.innerHeight / 2,
+    })
+
+    addNodes({
+      id: crypto.randomUUID(),
+      type: "step",
+      position,
+      data: {
+        type,
+        kind: def.kind,
+        title,
+        values: {},
+      },
+    })
   }
 
   return (
@@ -250,7 +287,7 @@ function RunButton() {
 // The sidebar itself — header on top, then the Toolbar / Editor tabs.
 // ---------------------------------------------------------------------------
 
-export function RightSidebar() {
+export function RightSidebar({ workflowId: _workflowId }: { workflowId?: string }) {
   const [tab, setTab] = useState("toolbar")
 
   // TODO: read the currently selected node from React Flow.
