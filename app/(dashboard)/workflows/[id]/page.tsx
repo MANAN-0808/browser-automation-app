@@ -1,31 +1,16 @@
-import { auth } from "@clerk/nextjs/server"
-import { notFound } from "next/navigation"
+import { WorkflowShell } from "@/features/workflows/components/workflow-shell";
+import { Room } from "@/features/workflows/components/room";
 
-import { WorkflowShell } from "@/features/workflows/components/workflow-shell"
-import { getWorkflow, type WorkflowGraph } from "@/features/workflows/data"
-
-export default async function WorkflowPage({
+export default async function Page({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = await params
-  const { orgId } = await auth()
-
-  if (!orgId) {
-    notFound()
-  }
-
-  const workflow = await getWorkflow(orgId, id)
-
-  if (!workflow) {
-    notFound()
-  }
+  const { id } = await params;
 
   return (
-    <WorkflowShell
-      workflowId={workflow.id}
-      initialGraph={workflow.graph as WorkflowGraph | null}
-    />
-  )
+    <Room roomId={id}>
+      <WorkflowShell workflowId={id} />
+    </Room>
+  );
 }

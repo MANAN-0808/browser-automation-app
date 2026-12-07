@@ -9,10 +9,10 @@ import type { WorkflowGraph } from "@/features/workflows/data"
 
 export function WorkflowShell({
   workflowId,
-  initialGraph,
+  initialGraph = null,
 }: {
   workflowId: string
-  initialGraph: WorkflowGraph | null
+  initialGraph?: WorkflowGraph | null
 }) {
   return (
     <ResizablePanelGroup orientation="horizontal" className="size-full">

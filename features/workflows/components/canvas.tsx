@@ -1,23 +1,25 @@
 "use client"
 
+import { useLiveblocksFlow, Cursors } from "@liveblocks/react-flow"
 import {
-  addEdge,
   Background,
   ConnectionLineType,
   Controls,
   ReactFlow,
-  useEdgesState,
-  useNodesState,
-  type Connection,
   type Edge,
   type NodeTypes,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
 import { useCallback, useEffect, useRef } from "react"
+
 import { saveWorkflowGraphAction } from "@/features/workflows/actions"
 import type { WorkflowGraph } from "@/features/workflows/data"
 import type { StepNodeType } from "@/features/workflows/nodes/node-registry"
 import { StepNode } from "@/features/workflows/nodes/step-node"
+import "@xyflow/react/dist/style.css"
+import "@liveblocks/react-ui/styles.css"
+import "@liveblocks/react-flow/styles.css"
+
 
 const nodeTypes: NodeTypes = { step: StepNode }
 
@@ -34,17 +36,27 @@ const defaultEdges: Edge[] = []
 
 export function Canvas({
   workflowId,
-  initialGraph,
+  initialGraph = null,
 }: {
   workflowId: string
-  initialGraph: WorkflowGraph | null
+  initialGraph?: WorkflowGraph | null
 }) {
-  const [nodes, , onNodesChange] = useNodesState(
-    initialGraph?.nodes ?? defaultNodes
-  )
-  const [edges, setEdges, onEdgesChange] = useEdgesState(
-    initialGraph?.edges ?? defaultEdges
-  )
+  const {
+    nodes,
+    edges,
+    onNodesChange,
+    onEdgesChange,
+    onConnect,
+    onDelete,
+  } = useLiveblocksFlow({
+    suspense: true,
+    nodes: {
+      initial: initialGraph?.nodes ?? defaultNodes,
+    },
+    edges: {
+      initial: initialGraph?.edges ?? defaultEdges,
+    },
+  })
   const isDirty = useRef(false)
 
   const markDirty = useCallback(() => {
@@ -55,14 +67,6 @@ export function Canvas({
     isDirty.current = false
     void saveWorkflowGraphAction(workflowId, { nodes, edges })
   }, [workflowId, nodes, edges])
-
-  const onConnect = useCallback(
-    (params: Connection) => {
-      isDirty.current = true
-      setEdges((eds) => addEdge(params, eds))
-    },
-    [setEdges]
-  )
 
   useEffect(() => {
     if (!isDirty.current) {
@@ -80,12 +84,13 @@ export function Canvas({
   return (
     <div className="size-full">
       <ReactFlow
-      nodeTypes={nodeTypes}
+        nodeTypes={nodeTypes}
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
+        onDelete={onDelete}
         onNodeDragStop={handleNodeDragStop}
         onNodesDelete={markDirty}
         onEdgesDelete={markDirty}
@@ -107,6 +112,7 @@ export function Canvas({
       >
         <Background />
         <Controls />
+        <Cursors />
       </ReactFlow>
     </div>
   )
