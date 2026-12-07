@@ -55,6 +55,20 @@
       "skillPath": "skills/clerk-setup/SKILL.md",
       "source": "clerk/skills",
       "sourceType": "github"
+    },
+    "liveblocks-best-practices": {
+      "commit": "8244adfb6c8f8444285a24a800437feb3e7efc65",
+      "computedHash": "30e1ab5b88fa6fb183203ed7580b3f74057c480f66514416e7e2d9c62947feba",
+      "skillPath": "skills/liveblocks-best-practices/SKILL.md",
+      "source": "liveblocks/skills",
+      "sourceType": "github"
+    },
+    "yjs-best-practices": {
+      "commit": "8244adfb6c8f8444285a24a800437feb3e7efc65",
+      "computedHash": "a014fe8870c16e4cb10a38acf40ac730a4bd94f61235498c1269b476274d875b",
+      "skillPath": "skills/yjs-best-practices/SKILL.md",
+      "source": "liveblocks/skills",
+      "sourceType": "github"
     }
   },
   "version": 2
