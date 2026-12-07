@@ -1,10 +1,12 @@
 "use server"
 
 import { auth } from "@clerk/nextjs/server"
+import { tasks } from "@trigger.dev/sdk"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { createWorkflow } from "@/features/workflows/data"
+import type { helloWorldTask } from "@/trigger/example"
 
 export async function createWorkflowAction(name: string) {
   const { orgId } = await auth()
@@ -19,4 +21,15 @@ export async function createWorkflowAction(name: string) {
   redirect(`/workflows/${workflow.id}`)
 }
 
-// revalidatePath("/workflows", "layout")
+export async function runWorkflowAction(workflowId: string) {
+  const { orgId } = await auth()
+
+  if (!orgId) {
+    throw new Error("No active organization")
+  }
+
+  return tasks.trigger<typeof helloWorldTask>("hello-world", {
+    workflowId,
+  })
+}
+
