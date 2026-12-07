@@ -10,15 +10,15 @@ import {
   type NodeTypes,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
+import "@liveblocks/react-ui/styles.css"
+import "@liveblocks/react-flow/styles.css"
+import { useTheme } from "next-themes"
 import { useCallback, useEffect, useRef } from "react"
 
 import { saveWorkflowGraphAction } from "@/features/workflows/actions"
 import type { WorkflowGraph } from "@/features/workflows/data"
 import type { StepNodeType } from "@/features/workflows/nodes/node-registry"
 import { StepNode } from "@/features/workflows/nodes/step-node"
-import "@xyflow/react/dist/style.css"
-import "@liveblocks/react-ui/styles.css"
-import "@liveblocks/react-flow/styles.css"
 
 
 const nodeTypes: NodeTypes = { step: StepNode }
@@ -41,6 +41,7 @@ export function Canvas({
   workflowId: string
   initialGraph?: WorkflowGraph | null
 }) {
+  const { resolvedTheme } = useTheme()
   const {
     nodes,
     edges,
@@ -95,6 +96,7 @@ export function Canvas({
         onNodesDelete={markDirty}
         onEdgesDelete={markDirty}
         fitView
+        colorMode={resolvedTheme === "dark" ? "dark" : "light"}
         connectionLineType={ConnectionLineType.SmoothStep}
         connectionLineStyle={{ stroke: "var(--border)" }}
         defaultEdgeOptions={{
@@ -106,6 +108,10 @@ export function Canvas({
             "--xy-background-color": "var(--background)",
             "--xy-edge-stroke-width": 2,
             "--xy-connectionline-stroke-width": 2,
+            "--xy-controls-button-background-color": "var(--card)",
+            "--xy-controls-button-background-color-hover": "var(--accent)",
+            "--xy-controls-button-color": "var(--foreground)",
+            "--xy-controls-button-border-color": "var(--border)",
           } as React.CSSProperties
         }
         maxZoom={1}
