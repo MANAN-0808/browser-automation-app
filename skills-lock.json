@@ -63,6 +63,13 @@
       "source": "liveblocks/skills",
       "sourceType": "github"
     },
+    "resend": {
+      "commit": "7135798c12daeed1ac05b0f3be6377188b2f24bd",
+      "computedHash": "5cba4361d5b03b5c41e265d046eb6f2985fc5fa233280edb5ddefdc24ce500e6",
+      "skillPath": "skills/resend/SKILL.md",
+      "source": "resend/resend-skills",
+      "sourceType": "github"
+    },
     "yjs-best-practices": {
       "commit": "8244adfb6c8f8444285a24a800437feb3e7efc65",
       "computedHash": "a014fe8870c16e4cb10a38acf40ac730a4bd94f61235498c1269b476274d875b",
