@@ -1,10 +1,15 @@
-import { logger, task } from "@trigger.dev/sdk"
+import { logger, metadata, task } from "@trigger.dev/sdk"
 import toposort from "toposort"
 import { browserbase, Stagehand } from "@browserbasehq/stagehand"
 import { nodeExecutors } from "../nodes/node-executors"
 import { interpolate } from "@/features/workflows/lib/interpolate"
 import { getWorkflow } from "@/features/workflows/data"
 import type { WorkflowGraph } from "@/lib/db/schema"
+
+export type RunStep = {
+  id: string
+  status: "pending" | "running" | "done" | "failed"
+}
 
 export const runWorkflowTask = task({
   id: "run-workflow",
@@ -24,6 +29,14 @@ export const runWorkflowTask = task({
       .filter((id) => connected.has(id))
 
     logger.log(`Running workflow ${workflow.name}`, { steps: order.length })
+
+    let steps: RunStep[] = order.map((id) => ({ id, status: "pending" }))
+    metadata.set("steps", steps)
+
+    const setStepStatus = (id: string, status: RunStep["status"]) => {
+      steps = steps.map((step) => (step.id === id ? { ...step, status } : step))
+      metadata.set("steps", steps)
+    }
 
     let browser: Awaited<ReturnType<typeof browserbase.launch>> | undefined
     let stagehand: Stagehand | undefined
@@ -60,18 +73,28 @@ export const runWorkflowTask = task({
         const node = byId.get(id)!
         logger.log(`Running step: ${node.data.title}`)
 
-        const executor = nodeExecutors[node.data.type]
-        if (executor) {
-          const values = Object.fromEntries(
-            Object.entries(node.data.values).map(([key, value]) => [
-              key,
-              interpolate(value, outputs),
-            ])
-          )
-          outputs[id] = await executor({ values, getStagehand })
+        setStepStatus(id, "running")
+        await metadata.flush()
+
+        try {
+          const executor = nodeExecutors[node.data.type]
+          if (executor) {
+            const values = Object.fromEntries(
+              Object.entries(node.data.values).map(([key, value]) => [
+                key,
+                interpolate(value, outputs),
+              ])
+            )
+            outputs[id] = await executor({ values, getStagehand })
+          }
+          setStepStatus(id, "done")
+        } catch (error) {
+          setStepStatus(id, "failed")
+          await metadata.flush()
+          throw error
         }
       }
-      return { steps: order.length }
+      return { steps }
     } finally {
       await stagehand?.close()
       await browser?.close()
