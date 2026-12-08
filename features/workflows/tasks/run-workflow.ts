@@ -2,6 +2,7 @@ import { logger, task } from "@trigger.dev/sdk"
 import toposort from "toposort"
 import { browserbase, Stagehand } from "@browserbasehq/stagehand"
 import { nodeExecutors } from "../nodes/node-executors"
+import { interpolate } from "@/features/workflows/lib/interpolate"
 import { getWorkflow } from "@/features/workflows/data"
 import type { WorkflowGraph } from "@/lib/db/schema"
 
@@ -53,12 +54,22 @@ export const runWorkflowTask = task({
     }
 
     try {
+      const outputs: Record<string, unknown> = {}
+
       for (const id of order) {
         const node = byId.get(id)!
         logger.log(`Running step: ${node.data.title}`)
 
         const executor = nodeExecutors[node.data.type]
-        if (executor) await executor({ values: node.data.values, getStagehand })
+        if (executor) {
+          const values = Object.fromEntries(
+            Object.entries(node.data.values).map(([key, value]) => [
+              key,
+              interpolate(value, outputs),
+            ])
+          )
+          outputs[id] = await executor({ values, getStagehand })
+        }
       }
       return { steps: order.length }
     } finally {

@@ -1,11 +1,12 @@
 "use client"
 
 import { useReactFlow, useStore } from "@xyflow/react"
-import { useState, useTransition } from "react"
+import { useRef, useState, useTransition } from "react"
 import { MoreHorizontal, Play, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 
 import { deleteWorkflowAction,runWorkflowAction } from "@/features/workflows/actions"
+import { useUpstreamConnections } from "@/features/workflows/hooks/use-upstream-connections"
 import { validateGraph } from "@/features/workflows/lib/validate-graph"
 import {
   Accordion,
@@ -92,17 +93,23 @@ function Field({
   field,
   value,
   onChange,
+  onFocus,
+  inputRef,
 }: {
   field: NodeField
   value: string
   onChange: (value: string) => void
+  onFocus: () => void
+  inputRef: (el: HTMLInputElement | HTMLTextAreaElement | null) => void
 }) {
   if (field.multiline) {
     return (
       <Textarea
+        ref={inputRef}
         id={field.key}
         value={value}
         placeholder={field.placeholder}
+        onFocus={onFocus}
         onChange={(e) => onChange(e.target.value)}
       />
     )
@@ -110,9 +117,11 @@ function Field({
 
   return (
     <Input
+      ref={inputRef}
       id={field.key}
       value={value}
       placeholder={field.placeholder}
+      onFocus={onFocus}
       onChange={(e) => onChange(e.target.value)}
     />
   )
@@ -120,8 +129,13 @@ function Field({
 
 // The Editor tab: one input per field on the selected node, or an empty state.
 function Inspector({ node }: { node: StepNodeType | undefined }) {
-  const {updateNodeData} = useReactFlow<StepNodeType>() 
- 
+  const { updateNodeData } = useReactFlow<StepNodeType>()
+  const connections = useUpstreamConnections(node)
+  const activeFieldRef = useRef<string | null>(null)
+  const fieldRefs = useRef<
+    Record<string, HTMLInputElement | HTMLTextAreaElement | null>
+  >({})
+
   if (!node) {
     return (
       <Section title="Editor">
@@ -132,6 +146,34 @@ function Inspector({ node }: { node: StepNodeType | undefined }) {
 
   const { type, title, values } = node.data
   const def: NodeDefinition = nodeRegistry[type]
+
+  const insertToken = (token: string) => {
+    const targetKey =
+      activeFieldRef.current &&
+      def.fields.some((f) => f.key === activeFieldRef.current)
+        ? activeFieldRef.current
+        : def.fields[0]?.key
+    if (!targetKey) return
+
+    const currentValue = values[targetKey] ?? ""
+    const hasTouchedTarget = activeFieldRef.current === targetKey
+    const el = fieldRefs.current[targetKey]
+    const start =
+      hasTouchedTarget && el?.selectionStart != null
+        ? el.selectionStart
+        : currentValue.length
+    const end =
+      hasTouchedTarget && el?.selectionEnd != null
+        ? el.selectionEnd
+        : currentValue.length
+
+    const nextValue =
+      currentValue.slice(0, start) + token + currentValue.slice(end)
+
+    updateNodeData(node.id, {
+      values: { ...values, [targetKey]: nextValue },
+    })
+  }
 
   return (
     <Section title={title} icon={<NodeIcon type={type} />}>
@@ -148,14 +190,46 @@ function Inspector({ node }: { node: StepNodeType | undefined }) {
               <Field
                 field={field}
                 value={values[field.key] ?? ""}
+                inputRef={(el) => {
+                  fieldRefs.current[field.key] = el
+                }}
+                onFocus={() => {
+                  activeFieldRef.current = field.key
+                }}
                 onChange={(value) => {
-                  updateNodeData(node.id,{
-                    values:{...values,[field.key]: value},
+                  activeFieldRef.current = field.key
+                  updateNodeData(node.id, {
+                    values: { ...values, [field.key]: value },
                   })
                 }}
               />
             </div>
           ))
+        )}
+
+        {connections.length > 0 && (
+          <div className="flex flex-col gap-2 border-t border-border pt-3">
+            <span className="text-xs font-medium text-muted-foreground">
+              Connections
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {connections.map((conn) => (
+                <button
+                  key={conn.token}
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => insertToken(conn.token)}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2 py-1 text-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  <NodeIcon
+                    type={conn.nodeType}
+                    className="size-4 rounded [&_svg]:size-2.5"
+                  />
+                  <span className="truncate">{conn.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </Section>
