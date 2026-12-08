@@ -10,9 +10,10 @@ import {
   deleteWorkflow,
   saveWorkflowGraph,
 } from "@/features/workflows/data"
+import { validateGraph } from "@/features/workflows/lib/validate-graph"
 import type { WorkflowGraph } from "@/lib/db/schema"
 import { liveblocks } from "@/lib/liveblocks"
-import type { helloWorldTask } from "@/trigger/example"
+import type {runWorkflowTask} from "@/features/workflows/tasks/run-workflow";
 
 export async function createWorkflowAction(name: string) {
   const { orgId } = await auth()
@@ -40,11 +41,16 @@ export async function runWorkflowAction({
     throw new Error("No active organization")
   }
 
+  const problems = validateGraph(graph)
+  if (problems.length > 0) {
+    throw new Error(problems.join(" "))
+  }
+
   await saveWorkflowGraph({ orgId, id, graph })
 
-  return tasks.trigger<typeof helloWorldTask>("hello-world", {
-    workflowId: id,
-  })
+  return tasks.trigger<typeof runWorkflowTask>("run-workflow", {
+    workflowId: id,orgId
+  },{tags:[`workflow:${id}`]})
 }
 
 export async function cancelWorkflowRunAction(runId:string){
