@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/resizable"
 import { Canvas } from "@/features/workflows/components/canvas"
 import { RightSidebar } from "@/features/workflows/components/right-sidebar"
-import type { WorkflowGraph } from "@/features/workflows/data"
+import type { WorkflowGraph } from "@/lib/db/schema"
 
 export function WorkflowShell({
   workflowId,

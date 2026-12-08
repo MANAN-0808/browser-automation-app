@@ -17,9 +17,9 @@ import { useTheme } from "next-themes"
 import { useCallback, useEffect, useRef } from "react"
 import { AvatarStack } from "@liveblocks/react-ui";
 import { saveWorkflowGraphAction } from "@/features/workflows/actions"
-import type { WorkflowGraph } from "@/features/workflows/data"
 import type { StepNodeType } from "@/features/workflows/nodes/node-registry"
 import { StepNode } from "@/features/workflows/nodes/step-node"
+import type { WorkflowGraph } from "@/lib/db/schema"
 
 
 const nodeTypes: NodeTypes = { step: StepNode }
@@ -67,7 +67,10 @@ export function Canvas({
 
   const handleNodeDragStop = useCallback(() => {
     isDirty.current = false
-    void saveWorkflowGraphAction(workflowId, { nodes, edges })
+    void saveWorkflowGraphAction(workflowId, {
+      nodes: nodes as StepNodeType[],
+      edges,
+    })
   }, [workflowId, nodes, edges])
 
   useEffect(() => {
@@ -77,7 +80,10 @@ export function Canvas({
 
     const timeout = setTimeout(() => {
       isDirty.current = false
-      void saveWorkflowGraphAction(workflowId, { nodes, edges })
+      void saveWorkflowGraphAction(workflowId, {
+        nodes: nodes as StepNodeType[],
+        edges,
+      })
     }, 300)
 
     return () => clearTimeout(timeout)
