@@ -4,6 +4,7 @@ import {
   Eye,
   FileText,
   Globe,
+  Mail,
   MousePointerClick,
   Wand2,
   type LucideIcon,
@@ -140,6 +141,35 @@ export const nodeRegistry = {
       { path: "message", label: "Message" },
       { path: "completed", label: "Completed" },
     ],
+  },
+  "send-email": {
+    type: "send-email",
+    kind: "action",
+    label: "Send Email",
+    icon: Mail,
+    accent: "bg-rose-500 text-white",
+    fields: [
+      {
+        key: "to",
+        label: "To",
+        placeholder: "user@example.com",
+        required: true,
+      },
+      {
+        key: "subject",
+        label: "Subject",
+        placeholder: "Workflow update",
+        required: true,
+      },
+      {
+        key: "body",
+        label: "Body",
+        placeholder: "Write your message...",
+        multiline: true,
+        required: true,
+      },
+    ],
+    outputs: [{ path: "id", label: "ID" }],
   },
 } satisfies Record<string, NodeDefinition>
 
