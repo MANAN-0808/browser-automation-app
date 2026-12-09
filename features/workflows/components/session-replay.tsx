@@ -1,5 +1,6 @@
 "use client"
 
+import * as Sentry from "@sentry/nextjs"
 import Hls from "hls.js"
 import { useEffect, useRef, useState } from "react"
 
@@ -43,6 +44,10 @@ export function SessionReplay({ sessionId }: { sessionId: string }) {
         }
 
         if (!res.ok) {
+          Sentry.logger.error("Failed to load session replay", {
+            sessionId,
+            status: res.status,
+          })
           setReplayStatus({
             sessionId,
             status: "error",
@@ -71,6 +76,9 @@ export function SessionReplay({ sessionId }: { sessionId: string }) {
           video.src = blobUrl
           setReplayStatus({ sessionId, status: "ready" })
         } else {
+          Sentry.logger.warn("HLS playback unsupported in browser", {
+            sessionId,
+          })
           setReplayStatus({
             sessionId,
             status: "error",
@@ -79,6 +87,7 @@ export function SessionReplay({ sessionId }: { sessionId: string }) {
         }
       } catch {
         if (cancelled) return
+        Sentry.logger.error("Session replay network error", { sessionId })
         setReplayStatus({
           sessionId,
           status: "error",

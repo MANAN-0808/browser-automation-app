@@ -1,4 +1,5 @@
 import { auth, currentUser } from "@clerk/nextjs/server"
+import * as Sentry from "@sentry/nextjs"
 
 import { liveblocks } from "@/lib/liveblocks"
 
@@ -6,6 +7,7 @@ export async function POST() {
   const { userId, orgId } = await auth()
 
   if (!userId || !orgId) {
+    Sentry.logger.warn("Liveblocks auth unauthorized")
     return new Response("Unauthorized", { status: 401 })
   }
 
@@ -28,6 +30,14 @@ export async function POST() {
       },
     }
   )
+
+  if (status >= 400) {
+    Sentry.logger.error("Liveblocks identifyUser failed", {
+      userId,
+      orgId,
+      status,
+    })
+  }
 
   return new Response(body, { status })
 }

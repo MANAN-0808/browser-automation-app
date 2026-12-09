@@ -1,4 +1,5 @@
 import { auth, clerkClient } from "@clerk/nextjs/server"
+import * as Sentry from "@sentry/nextjs"
 import { NextResponse } from "next/server"
 
 export async function POST(request: Request) {
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
     !Array.isArray(body.userIds) ||
     !body.userIds.every((id): id is string => typeof id === "string")
   ) {
+    Sentry.logger.warn("Liveblocks users invalid payload", { userId, orgId })
     return NextResponse.json(
       { error: "Invalid userIds payload" },
       { status: 400 }
