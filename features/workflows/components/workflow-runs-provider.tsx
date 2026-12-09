@@ -8,15 +8,22 @@ import type {
   runWorkflowTask,
 } from "@/features/workflows/tasks/run-workflow"
 
+export type WorkflowRun = {
+  id: string
+  status: string
+  isLive: boolean
+  createdAt: Date
+  durationMs: number
+  steps: RunStep[]
+  error?: string
+}
+
 export type LatestRunSteps = {
   steps: RunStep[]
   isLive: boolean
 }
 
-const WorkflowRunsContext = createContext<LatestRunSteps>({
-  steps: [],
-  isLive: false,
-})
+const WorkflowRunsContext = createContext<WorkflowRun[]>([])
 
 export function WorkflowRunsProvider({
   workflowId,
@@ -36,24 +43,28 @@ export function WorkflowRunsProvider({
     }
   )
 
-  const value = useMemo<LatestRunSteps>(() => {
-    if (runs.length === 0) return { steps: [], isLive: false }
+  const value = useMemo<WorkflowRun[]>(() => {
+    return [...runs]
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      )
+      .map((run) => {
+        const outputSteps = run.output?.steps
+        const metadataSteps = Array.isArray(run.metadata?.steps)
+          ? (run.metadata.steps as RunStep[])
+          : undefined
 
-    const latest = runs.reduce((best, run) =>
-      new Date(run.createdAt).getTime() > new Date(best.createdAt).getTime()
-        ? run
-        : best
-    )
-
-    const outputSteps = latest.output?.steps
-    const metadataSteps = Array.isArray(latest.metadata?.steps)
-      ? (latest.metadata.steps as RunStep[])
-      : undefined
-
-    return {
-      steps: outputSteps ?? metadataSteps ?? [],
-      isLive: latest.isQueued || latest.isExecuting,
-    }
+        return {
+          id: run.id,
+          status: run.status,
+          isLive: run.isQueued || run.isExecuting,
+          createdAt: new Date(run.createdAt),
+          durationMs: run.durationMs,
+          steps: outputSteps ?? metadataSteps ?? [],
+          error: run.error?.message,
+        }
+      })
   }, [runs])
 
   return (
@@ -63,6 +74,15 @@ export function WorkflowRunsProvider({
   )
 }
 
-export function useLatestRunSteps(): LatestRunSteps {
+export function useWorkflowRuns(): WorkflowRun[] {
   return useContext(WorkflowRunsContext)
+}
+
+export function useLatestRunSteps(): LatestRunSteps {
+  const runs = useWorkflowRuns()
+  return useMemo(() => {
+    const latest = runs[0]
+    if (!latest) return { steps: [], isLive: false }
+    return { steps: latest.steps, isLive: latest.isLive }
+  }, [runs])
 }

@@ -2,13 +2,19 @@ import { logger, metadata, task } from "@trigger.dev/sdk"
 import toposort from "toposort"
 import { browserbase, Stagehand } from "@browserbasehq/stagehand"
 import { nodeExecutors } from "../nodes/node-executors"
+import type { NodeType } from "../nodes/node-registry"
 import { interpolate } from "@/features/workflows/lib/interpolate"
 import { getWorkflow } from "@/features/workflows/data"
 import type { WorkflowGraph } from "@/lib/db/schema"
 
 export type RunStep = {
   id: string
+  type: NodeType
+  title: string
   status: "pending" | "running" | "done" | "failed"
+  durationMs?: number
+  output?: unknown
+  error?: string
 }
 
 export const runWorkflowTask = task({
@@ -30,12 +36,22 @@ export const runWorkflowTask = task({
 
     logger.log(`Running workflow ${workflow.name}`, { steps: order.length })
 
-    let steps: RunStep[] = order.map((id) => ({ id, status: "pending" }))
-    metadata.set("steps", steps)
+    let steps: RunStep[] = order.map((id) => {
+      const node = byId.get(id)!
+      return {
+        id,
+        type: node.data.type,
+        title: node.data.title,
+        status: "pending",
+      }
+    })
+    metadata.set("steps", steps as unknown as Parameters<typeof metadata.set>[1])
 
-    const setStepStatus = (id: string, status: RunStep["status"]) => {
-      steps = steps.map((step) => (step.id === id ? { ...step, status } : step))
-      metadata.set("steps", steps)
+    const updateStep = (id: string, patch: Partial<RunStep>) => {
+      steps = steps.map((step) =>
+        step.id === id ? { ...step, ...patch } : step
+      )
+      metadata.set("steps", steps as unknown as Parameters<typeof metadata.set>[1])
     }
 
     let browser: Awaited<ReturnType<typeof browserbase.launch>> | undefined
@@ -73,11 +89,13 @@ export const runWorkflowTask = task({
         const node = byId.get(id)!
         logger.log(`Running step: ${node.data.title}`)
 
-        setStepStatus(id, "running")
+        updateStep(id, { status: "running" })
         await metadata.flush()
 
+        const startedAt = Date.now()
         try {
           const executor = nodeExecutors[node.data.type]
+          let output: unknown
           if (executor) {
             const values = Object.fromEntries(
               Object.entries(node.data.values).map(([key, value]) => [
@@ -85,11 +103,20 @@ export const runWorkflowTask = task({
                 interpolate(value, outputs),
               ])
             )
-            outputs[id] = await executor({ values, getStagehand })
+            output = await executor({ values, getStagehand })
+            outputs[id] = output
           }
-          setStepStatus(id, "done")
+          updateStep(id, {
+            status: "done",
+            durationMs: Date.now() - startedAt,
+            ...(output !== undefined ? { output } : {}),
+          })
         } catch (error) {
-          setStepStatus(id, "failed")
+          updateStep(id, {
+            status: "failed",
+            durationMs: Date.now() - startedAt,
+            error: error instanceof Error ? error.message : String(error),
+          })
           await metadata.flush()
           throw error
         }
