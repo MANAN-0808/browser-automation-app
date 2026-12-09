@@ -1,4 +1,6 @@
-import { defineConfig } from "@trigger.dev/sdk";
+import { sentryEsbuildPlugin } from "@sentry/esbuild-plugin"
+import { esbuildPlugin } from "@trigger.dev/build/extensions"
+import { defineConfig } from "@trigger.dev/sdk"
 
 export default defineConfig({
   project: "proj_ptbzbdmywhpejlqnatqf",
@@ -20,6 +22,16 @@ export default defineConfig({
   },
   build: {
     external: ["@browserbasehq/stagehand"],
+    extensions: [
+      esbuildPlugin(
+        sentryEsbuildPlugin({
+          org: "relay-zx",
+          project: "browser-automation",
+          authToken: process.env.SENTRY_AUTH_TOKEN,
+        }),
+        { placement: "last", target: "deploy" }
+      ),
+    ],
   },
   dirs: ["features"],
-});
+})

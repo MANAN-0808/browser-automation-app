@@ -30,6 +30,7 @@
     "@neon/env": "^2.1.20",
     "@neondatabase/serverless": "^1.2.2",
     "@sentry/nextjs": "^11.24.0",
+    "@sentry/node": "^11.24.0",
     "@shadcn/react": "^0.3.1",
     "@trigger.dev/react-hooks": "4.9.4",
     "@trigger.dev/sdk": "4.9.4",
@@ -62,6 +63,7 @@
     "vaul": "^1.1.2"
   },
   "devDependencies": {
+    "@sentry/esbuild-plugin": "^11.24.0",
     "@tailwindcss/postcss": "^4",
     "@trigger.dev/build": "4.9.4",
     "@types/node": "^20",
