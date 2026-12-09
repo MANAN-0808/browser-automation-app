@@ -2,11 +2,16 @@
 
 import { useReactFlow, useStore } from "@xyflow/react"
 import { useRef, useState, useTransition } from "react"
-import { Lock, MoreHorizontal, Play, Trash2 } from "lucide-react"
+import { Lock, MoreHorizontal, Play, Square, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 
-import { deleteWorkflowAction,runWorkflowAction } from "@/features/workflows/actions"
+import {
+  cancelWorkflowRunAction,
+  deleteWorkflowAction,
+  runWorkflowAction,
+} from "@/features/workflows/actions"
 import { NodeIcon } from "@/features/workflows/components/node-icon"
+import { useWorkflowRuns } from "@/features/workflows/components/workflow-runs-provider"
 import { useProPlan } from "@/features/workflows/hooks/use-pro-plan"
 import { useUpstreamConnections } from "@/features/workflows/hooks/use-upstream-connections"
 import { validateGraph } from "@/features/workflows/lib/validate-graph"
@@ -365,26 +370,45 @@ function ActionsMenu({ workflowId }: { workflowId: string }) {
   )
 }
 
-// Kicks off a run of the current workflow.
-function RunButton({workflowId}: {workflowId:string}) {
+// Kicks off a run of the current workflow, or cancels the live run if one is in flight.
+function RunButton({ workflowId }: { workflowId: string }) {
   const { getNodes, getEdges } = useReactFlow<StepNodeType>()
-  const [isPending,startTransition] = useTransition()
-  
+  const [isPending, startTransition] = useTransition()
+  const liveRun = useWorkflowRuns().find((run) => run.isLive)
+
+  if (liveRun) {
+    return (
+      <Button
+        size="sm"
+        variant="destructive"
+        disabled={isPending}
+        onClick={() => {
+          startTransition(async () => {
+            await cancelWorkflowRunAction(liveRun.id)
+          })
+        }}
+      >
+        <Square fill="currentColor" />
+        Stop
+      </Button>
+    )
+  }
+
   return (
     <Button
       size="sm"
       variant="secondary"
       disabled={isPending}
       onClick={() => {
-        const graph = {nodes:getNodes(),edges: getEdges()}
+        const graph = { nodes: getNodes(), edges: getEdges() }
         const problems = validateGraph(graph)
         if (problems.length > 0) {
           toast.error(problems[0])
           return
         }
 
-        startTransition(async()=>{
-          await runWorkflowAction({id:workflowId,graph})
+        startTransition(async () => {
+          await runWorkflowAction({ id: workflowId, graph })
         })
       }}
     >

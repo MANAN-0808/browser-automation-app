@@ -1,6 +1,8 @@
 import { Plus, Workflow } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { createWorkflowAction } from "@/features/workflows/actions"
+import { generateSlug } from "@/features/workflows/lib/generate-slug"
 import {
   Empty,
   EmptyContent,
@@ -25,10 +27,17 @@ export default function Page() {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button>
-            <Plus data-icon="inline-start" />
-            New workflow
-          </Button>
+          <form
+            action={async () => {
+              "use server"
+              await createWorkflowAction(generateSlug())
+            }}
+          >
+            <Button type="submit">
+              <Plus data-icon="inline-start" />
+              New workflow
+            </Button>
+          </form>
         </EmptyContent>
       </Empty>
     </div>
