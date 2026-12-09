@@ -1,7 +1,12 @@
 import type { NextConfig } from "next"
+import { withSentryConfig } from "@sentry/nextjs/config"
 
 const nextConfig: NextConfig = {
-    devIndicators: false,
+  devIndicators: false,
 }
 
-export default nextConfig
+export default withSentryConfig(nextConfig, {
+  org: "relay-zx",
+  project: "browser-automation",
+  silent: !process.env.CI,
+})

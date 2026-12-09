@@ -70,6 +70,244 @@
       "source": "resend/resend-skills",
       "sourceType": "github"
     },
+    "sentry-android-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "1c8fa3214c0c2b5b3cf1985f045ff0423790393a39346564822a6e8dc3c0303a",
+      "skillPath": "skills-legacy/sentry-android-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-browser-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "f32d0ba01d18c177209cf17873c0f42f3eb996ab06e1b9e939d2ee0201b14a8f",
+      "skillPath": "skills-legacy/sentry-browser-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-cloudflare-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "924c366939b81e9d4b8f236e6f3f916c7222e328b8a2779d572cf1644b21a5f4",
+      "skillPath": "skills-legacy/sentry-cloudflare-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-cocoa-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "4693bd3ab20b567ea5e00422fd2248238a8aeab89ec0a777a8e8f83a1f420476",
+      "skillPath": "skills-legacy/sentry-cocoa-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-create-alert": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "88e6af280e63fec3c5c9fba8b78e50c668abd050fd33b8eed3667e7459085a79",
+      "skillPath": "src/skills/sentry-create-alert/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-debug-issue": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "c5ae460f116ff29c6fa8f116d6a031708e3abd2a7ed46a1654c92ac8b6badebd",
+      "skillPath": "src/skills/sentry-debug-issue/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-dotnet-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "553a3c4535b26856295300abb8cdca205e0bea5346a068c36edcea8b4ed8e0c0",
+      "skillPath": "skills-legacy/sentry-dotnet-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-elixir-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "7f974342c1308d8920604583ae5d0d8fd9ad26ecdb11bc1d50eddda3b4622a2e",
+      "skillPath": "skills-legacy/sentry-elixir-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-fix-issues": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "627c531b7a55ff939cb68f4b3b96bf74fa115c6a1646cd5ac97a173963c3104a",
+      "skillPath": "skills-legacy/sentry-fix-issues/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-fix-stack-traces": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "47a512048e0ad06e6b610625f69e2cf359c2c6ab24d080f312704db731f32869",
+      "skillPath": "src/skills/sentry-fix-stack-traces/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-flutter-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "3360e5a40e57e89884a7585fa061486d3d2884d58d582ff153be144328fb7a7d",
+      "skillPath": "skills-legacy/sentry-flutter-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-get-started": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "fb483f808e9c6dc8b8c8fec436b052051f3bd1e95056af92f8c8b0cbc25cf619",
+      "skillPath": "src/skills/sentry-get-started/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-go-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "d0f7304847b7106310a681df129f56a49ca8fda5f6e542ac85e72ed4eebc41c1",
+      "skillPath": "skills-legacy/sentry-go-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-instrument": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "e36f931c192541544fb1d4301ba035bc7c7361a017301413c2972a945dacbb0b",
+      "skillPath": "src/skills/sentry-instrument/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-instrument-logging": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "330486e1ff971fd4661700b4b645b77aab02d1f7f34e72193c6c83581ef82849",
+      "skillPath": "skills-legacy/sentry-instrument-logging/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-instrumentation-guide": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "cf824177877c29cf1569a21ee644de4badbc1c9834a0d5eb46f0cd26818a72fa",
+      "skillPath": "skills-legacy/sentry-instrumentation-guide/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-nestjs-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "d25ea85ceb5f689076df9d78e0c9368c07fcb8eeecdd9e2d5b8c93527a5b014f",
+      "skillPath": "skills-legacy/sentry-nestjs-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-nextjs-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "3a696addb715ed7b4354ccee98be90c54be01b4baee1e492b552086e5e6d49ee",
+      "skillPath": "skills-legacy/sentry-nextjs-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-node-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "9cd5be5a1ed743326ee20d2ec0252e74f2a538d8abb742bc6ddf8ff12183c0e6",
+      "skillPath": "skills-legacy/sentry-node-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-otel-exporter-setup": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "58a5fc05ff73e6906b4dc6b7572fff37a25edb5c76ba59445fdaadfc3c3a9cab",
+      "skillPath": "src/skills/sentry-otel-exporter-setup/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-php-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "f93d6d38352a4983ac78bf80b1739506701a0c0e541bfac669341f8717449881",
+      "skillPath": "skills-legacy/sentry-php-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-python-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "e683e5280f1246e7bb732c3d9d6670ca774b3b237adeb5d647002c1670e232df",
+      "skillPath": "skills-legacy/sentry-python-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-react-native-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "813768127ad958dabd412109da2f22f647539e76335aa7cbe688dc7227d5fdad",
+      "skillPath": "skills-legacy/sentry-react-native-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-react-router-framework-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "cd48a14ef7368ccb844f3e827d093fe6c3d208de6c7be596b89923bddfaf210d",
+      "skillPath": "skills-legacy/sentry-react-router-framework-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-react-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "cf4d17449c009700c27a84c8c7fd7a2fbdaa96b259addb2a064ce0d22c5f73d7",
+      "skillPath": "skills-legacy/sentry-react-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-ruby-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "73c0faf8bf31066c1bec4b9c0e2a3e9e1e9895b88626c84d1e64ce1624149b15",
+      "skillPath": "skills-legacy/sentry-ruby-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-sdk-setup": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "8f8e683976b5a99efaf9c0b11715013319e2ef2b9694ae5d6c517ae2ceedbc41",
+      "skillPath": "skills-legacy/sentry-sdk-setup/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-sdk-skill-creator": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "80563b581ec1263a1e8047e2d4a3e32b43e144b1f2014f42f920686b3e50a806",
+      "skillPath": "skills-legacy/sentry-sdk-skill-creator/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-sdk-upgrade": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "e0f2408abc18e7e3e163a2abb32369e76314ca29e6dcf97aaf259969cd27732b",
+      "skillPath": "skills-legacy/sentry-sdk-upgrade/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-setup-ai-monitoring": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "a95facc8cf612c91aec2eaf6d9d2a572fad1f5b2e278498dd6c720114d0a8d4b",
+      "skillPath": "skills-legacy/sentry-setup-ai-monitoring/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-setup-releases": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "405f2eefef3d6df262be5aed8fcf929b37c3948ae4036c4d66bf4179443d92c9",
+      "skillPath": "src/skills/sentry-setup-releases/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-snapshots-cocoa": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "baabdfd4254613c16fe98b1c711e52008aa343ff2204d452bb73e4a22686e7dd",
+      "skillPath": "src/skills/sentry-snapshots-cocoa/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-svelte-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "b392e132b33729b30cb8d391ea52d97e60c5eaff37f8550e618d29b4b0f06e9b",
+      "skillPath": "skills-legacy/sentry-svelte-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "sentry-tanstack-start-sdk": {
+      "commit": "52a2187837309af17ebb029c56012b19b2379654",
+      "computedHash": "7a4a6baf8349936545957582e02d3112ef1bb58a0ccd925e1290449a3c411093",
+      "skillPath": "skills-legacy/sentry-tanstack-start-sdk/SKILL.md",
+      "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
     "yjs-best-practices": {
       "commit": "8244adfb6c8f8444285a24a800437feb3e7efc65",
       "computedHash": "a014fe8870c16e4cb10a38acf40ac730a4bd94f61235498c1269b476274d875b",

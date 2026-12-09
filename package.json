@@ -29,6 +29,7 @@
     "@neon/config": "^1.14.17",
     "@neon/env": "^2.1.20",
     "@neondatabase/serverless": "^1.2.2",
+    "@sentry/nextjs": "^11.24.0",
     "@shadcn/react": "^0.3.1",
     "@trigger.dev/react-hooks": "4.9.4",
     "@trigger.dev/sdk": "4.9.4",
