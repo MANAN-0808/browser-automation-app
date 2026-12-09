@@ -15,6 +15,7 @@ export type WorkflowRun = {
   createdAt: Date
   durationMs: number
   steps: RunStep[]
+  sessionId?: string
   error?: string
 }
 
@@ -62,6 +63,7 @@ export function WorkflowRunsProvider({
           createdAt: new Date(run.createdAt),
           durationMs: run.durationMs,
           steps: outputSteps ?? metadataSteps ?? [],
+          sessionId: run.output?.sessionId,
           error: run.error?.message,
         }
       })

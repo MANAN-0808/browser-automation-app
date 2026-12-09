@@ -10,21 +10,32 @@ import {
 import { InspectorPanel } from "@/features/workflows/components/inspector-panel"
 import {
   LogsPanel,
-  type SelectedStep,
+  type ConsoleSelection,
 } from "@/features/workflows/components/logs-panel"
 import { useWorkflowRuns } from "@/features/workflows/components/workflow-runs-provider"
 
 export function ConsolePanel() {
-  const [selected, setSelected] = useState<SelectedStep | null>(null)
+  const [selected, setSelected] = useState<ConsoleSelection | null>(null)
   const runs = useWorkflowRuns()
 
   const selectedRun = selected
     ? runs.find((run) => run.id === selected.runId)
     : undefined
+
   const selectedStep =
-    selected && selectedRun
+    selected?.kind === "step" && selectedRun
       ? selectedRun.steps.find((step) => step.id === selected.stepId)
       : undefined
+
+  const selectedSessionId =
+    selected?.kind === "replay" &&
+    selectedRun &&
+    !selectedRun.isLive &&
+    selectedRun.sessionId
+      ? selectedRun.sessionId
+      : undefined
+
+  const hasSelection = Boolean(selectedStep || selectedSessionId)
 
   return (
     <div className="flex size-full flex-col bg-background">
@@ -38,11 +49,14 @@ export function ConsolePanel() {
           </div>
         </ResizablePanel>
 
-        {selectedStep && (
+        {hasSelection && (
           <>
             <ResizableHandle />
             <ResizablePanel defaultSize="45%" minSize="25%">
-              <InspectorPanel step={selectedStep} />
+              <InspectorPanel
+                step={selectedStep}
+                sessionId={selectedSessionId}
+              />
             </ResizablePanel>
           </>
         )}

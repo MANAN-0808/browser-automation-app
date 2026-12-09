@@ -1,11 +1,37 @@
 "use client"
 
+import { Video } from "lucide-react"
 import prettyMs from "pretty-ms"
 
 import { NodeIcon } from "@/features/workflows/components/node-icon"
+import { SessionReplay } from "@/features/workflows/components/session-replay"
 import type { RunStep } from "@/features/workflows/tasks/run-workflow"
 
-export function InspectorPanel({ step }: { step: RunStep }) {
+export function InspectorPanel({
+  step,
+  sessionId,
+}: {
+  step?: RunStep
+  sessionId?: string
+}) {
+  if (sessionId) {
+    return (
+      <div className="flex size-full flex-col">
+        <div className="flex items-center gap-2 border-b border-border px-3 py-1.5 text-xs">
+          <span className="flex size-4 shrink-0 items-center justify-center rounded bg-muted text-muted-foreground">
+            <Video className="size-2.5" />
+          </span>
+          <span className="truncate font-medium">Replay</span>
+        </div>
+        <div className="min-h-0 flex-1">
+          <SessionReplay sessionId={sessionId} />
+        </div>
+      </div>
+    )
+  }
+
+  if (!step) return null
+
   return (
     <div className="flex size-full flex-col">
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-1.5 text-xs">

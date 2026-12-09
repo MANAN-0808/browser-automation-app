@@ -121,7 +121,7 @@ export const runWorkflowTask = task({
           throw error
         }
       }
-      return { steps }
+      return { steps, sessionId: browser?.sessionId }
     } finally {
       await stagehand?.close()
       await browser?.close()
