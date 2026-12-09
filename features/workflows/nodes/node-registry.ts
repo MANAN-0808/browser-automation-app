@@ -34,6 +34,7 @@ export type NodeDefinition = {
   label: string
   icon: LucideIcon
   accent: string // Tailwind classes for the icon chip color
+  pro?: boolean
   fields: NodeField[]
   outputs:NodeOutput[]
 }
@@ -127,6 +128,7 @@ export const nodeRegistry = {
     label: "Agent",
     icon: Bot,
     accent: "bg-indigo-500 text-white",
+    pro: true,
     fields: [
       {
         key: "instruction",

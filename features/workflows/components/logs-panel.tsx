@@ -1,11 +1,12 @@
 "use client"
 
-import { Video } from "lucide-react"
+import { Lock, Video } from "lucide-react"
 import prettyMs from "pretty-ms"
 
 import { Spinner } from "@/components/ui/spinner"
 import { NodeIcon } from "@/features/workflows/components/node-icon"
 import { useWorkflowRuns } from "@/features/workflows/components/workflow-runs-provider"
+import { useProPlan } from "@/features/workflows/hooks/use-pro-plan"
 import { cn } from "@/lib/utils"
 
 export type ConsoleSelection =
@@ -20,6 +21,7 @@ export function LogsPanel({
   onSelect: (selection: ConsoleSelection | null) => void
 }) {
   const runs = useWorkflowRuns()
+  const { isPro, upgrade } = useProPlan()
 
   if (runs.length === 0) {
     return (
@@ -101,21 +103,30 @@ export function LogsPanel({
                 <button
                   type="button"
                   onClick={() =>
-                    onSelect(
-                      isReplaySelected
-                        ? null
-                        : { kind: "replay", runId: run.id }
-                    )
+                    !isPro
+                      ? upgrade()
+                      : onSelect(
+                          isReplaySelected
+                            ? null
+                            : { kind: "replay", runId: run.id }
+                        )
                   }
                   className={cn(
                     "flex items-center gap-2 px-3 py-1.5 text-left text-xs transition-colors hover:bg-accent/50",
-                    isReplaySelected && "bg-accent text-accent-foreground"
+                    !isPro && "text-muted-foreground",
+                    isReplaySelected && isPro && "bg-accent text-accent-foreground"
                   )}
                 >
                   <span className="flex size-5 shrink-0 items-center justify-center rounded bg-muted text-muted-foreground">
                     <Video className="size-3" />
                   </span>
                   <span className="truncate font-medium">Replay</span>
+                  {!isPro && (
+                    <span className="ml-auto flex items-center gap-1 text-muted-foreground">
+                      <Lock className="size-3" />
+                      <span>Upgrade</span>
+                    </span>
+                  )}
                 </button>
               )}
             </div>

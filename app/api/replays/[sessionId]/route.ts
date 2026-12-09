@@ -10,9 +10,12 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ sessionId: string }> }
 ) {
-  const { orgId } = await auth()
+  const { orgId, has } = await auth()
   if (!orgId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+  if (!has({ plan: "pro" })) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
   }
 
   const { sessionId } = await params
