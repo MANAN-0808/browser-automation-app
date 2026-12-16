@@ -40,7 +40,7 @@ export default function RootLayout({
           localization={{
             signIn: {
               start: {
-                title: "RELAY",
+                title: "Sign In to Relay",
               },
             },
             signUp: {
