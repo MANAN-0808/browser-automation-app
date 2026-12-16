@@ -43,6 +43,11 @@ export default function RootLayout({
                 title: "RELAY",
               },
             },
+            signUp: {
+              start: {
+                title: "Create your Relay account",
+              },
+            },
           }}
           taskUrls={{
             "choose-organization": "/choose-organization",

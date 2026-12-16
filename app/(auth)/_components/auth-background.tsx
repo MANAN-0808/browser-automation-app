@@ -2,7 +2,7 @@ import * as React from "react"
 
 export function AuthBackground({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-svh w-full items-center justify-center overflow-hidden bg-background p-4 sm:p-6">
+    <div className="relative flex min-h-svh w-full items-center justify-center overflow-hidden bg-[#171717] p-4 sm:p-6">
       {/* Ambient cobalt radial lighting & depth */}
       <div
         aria-hidden="true"
@@ -12,7 +12,7 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
           className="auth-motion absolute -top-[22%] left-1/2 h-[640px] w-[860px] -translate-x-1/2 rounded-full opacity-90 blur-3xl"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(88, 101, 242, 0.13) 0%, rgba(88, 101, 242, 0.04) 45%, transparent 72%)",
+              "radial-gradient(ellipse at center, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 72%)",
             animation: "auth-pulse-soft 10s ease-in-out infinite",
           }}
         />
@@ -20,7 +20,7 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
           className="absolute -right-[12%] -bottom-[24%] h-[540px] w-[620px] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(88, 101, 242, 0.08) 0%, rgba(88, 101, 242, 0.02) 50%, transparent 75%)",
+              "radial-gradient(ellipse at center, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 50%, transparent 75%)",
           }}
         />
         <div
@@ -68,9 +68,9 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
               x2="100%"
               y2="0%"
             >
-              <stop offset="0%" stopColor="rgba(88, 101, 242, 0)" />
-              <stop offset="50%" stopColor="rgba(88, 101, 242, 0.28)" />
-              <stop offset="100%" stopColor="rgba(88, 101, 242, 0)" />
+              <stop offset="0%" stopColor="rgba(255, 255, 255, 0)" />
+              <stop offset="50%" stopColor="rgba(255, 255, 255, 0.14)" />
+              <stop offset="100%" stopColor="rgba(255, 255, 255, 0)" />
             </linearGradient>
             <linearGradient
               id="auth-line-muted"
@@ -152,7 +152,7 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
               width="96"
               height="10"
               rx="3"
-              fill="rgba(88, 101, 242, 0.18)"
+              fill="rgba(255, 255, 255, 0.08)"
             />
             <rect
               x="94"
@@ -196,7 +196,7 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
               cx="180"
               cy="468"
               r="4"
-              fill="rgba(88, 101, 242, 0.45)"
+              fill="rgba(255, 255, 255, 0.22)"
             />
             <rect
               x="194"
@@ -220,7 +220,7 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
               cy="480"
               r="3.5"
               fill="#1b1b1b"
-              stroke="rgba(88, 101, 242, 0.4)"
+              stroke="rgba(255, 255, 255, 0.2)"
               strokeWidth="1.25"
             />
           </g>
@@ -237,13 +237,13 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
               height="72"
               rx="8"
               fill="rgba(255, 255, 255, 0.015)"
-              stroke="rgba(88, 101, 242, 0.22)"
+              stroke="rgba(255, 255, 255, 0.12)"
             />
             <circle
               cx="1124"
               cy="226"
               r="4"
-              fill="rgba(88, 101, 242, 0.55)"
+              fill="rgba(255, 255, 255, 0.28)"
             />
             <rect
               x="1138"
@@ -266,7 +266,7 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
               cy="240"
               r="3.5"
               fill="#1b1b1b"
-              stroke="rgba(88, 101, 242, 0.45)"
+              stroke="rgba(255, 255, 255, 0.22)"
               strokeWidth="1.25"
             />
           </g>
@@ -306,8 +306,8 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
               width="198"
               height="44"
               rx="6"
-              fill="rgba(88, 101, 242, 0.05)"
-              stroke="rgba(88, 101, 242, 0.16)"
+              fill="rgba(255, 255, 255, 0.025)"
+              stroke="rgba(255, 255, 255, 0.08)"
             />
             <rect
               x="1150"
@@ -328,9 +328,9 @@ export function AuthBackground({ children }: { children: React.ReactNode }) {
           </g>
 
           {/* Subtle intersection nodes */}
-          <circle cx="410" cy="360" r="3" fill="rgba(88, 101, 242, 0.35)" />
+          <circle cx="410" cy="360" r="3" fill="rgba(255, 255, 255, 0.2)" />
           <circle cx="490" cy="610" r="2.5" fill="rgba(255, 255, 255, 0.16)" />
-          <circle cx="1030" cy="290" r="3" fill="rgba(88, 101, 242, 0.35)" />
+          <circle cx="1030" cy="290" r="3" fill="rgba(255, 255, 255, 0.2)" />
           <circle cx="960" cy="600" r="2.5" fill="rgba(255, 255, 255, 0.16)" />
         </svg>
 
