@@ -37,6 +37,13 @@ export default function RootLayout({
       <body>
         <ClerkProvider
           appearance={{ theme: shadcn }}
+          localization={{
+            signIn: {
+              start: {
+                title: "RELAY",
+              },
+            },
+          }}
           taskUrls={{
             "choose-organization": "/choose-organization",
           }}
