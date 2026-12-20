@@ -1,0 +1,21 @@
+{
+  "name": "relay-hero-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts RelayHero ../public/hero.mp4 --codec=h264 --crf=23 --pixel-format=yuv420p",
+    "render:loop": "remotion render src/index.ts RelayHeroLoop ../public/hero-loop.mp4 --codec=h264 --crf=23 --pixel-format=yuv420p",
+    "render:poster": "remotion still src/index.ts RelayHero ../public/hero-poster.png --frame=260"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0",
+    "@remotion/cli": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

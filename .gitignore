@@ -41,3 +41,10 @@ next-env.d.ts
 .neon
 
 .trigger
+
+# subproject artifacts
+hero-video/node_modules/
+hero-video/out/
+
+# local agent skills
+.agents/
