@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ChevronRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { RelayLogo } from "./landing-primitives"
 
@@ -25,7 +25,7 @@ export function LandingNav() {
       if (ticking) return
       ticking = true
       window.requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 24)
+        setScrolled(window.scrollY > 12)
         ticking = false
       })
     }
@@ -81,6 +81,15 @@ export function LandingNav() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [menuOpen])
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
@@ -96,24 +105,38 @@ export function LandingNav() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 h-16 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          scrolled || menuOpen
+            ? "border-[var(--line)] bg-[#0e0e10]/75 backdrop-blur-lg"
+            : "border-transparent bg-transparent"
+        )}
+      >
         <nav
           aria-label="Primary navigation"
-          className={cn(
-            "pointer-events-auto flex w-full max-w-4xl items-center justify-between gap-6 rounded-2xl border px-4 py-2 transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            scrolled
-              ? "border-[var(--line-strong)] bg-[#141416]/85 shadow-lg shadow-black/40 backdrop-blur-md"
-              : "border-[var(--line)] bg-[#0e0e10]/70 backdrop-blur-md"
-          )}
+          className="mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
         >
-          <Link
-            href="/"
-            className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
-          >
-            <RelayLogo />
-          </Link>
+          {/* Left: Brand */}
+          <div className="flex flex-1 items-center">
+            <Link
+              href="/"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-full px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink)]"
+            >
+              <RelayLogo />
+            </Link>
+          </div>
 
-          <div className="hidden items-center gap-6 md:flex">
+          {/* Center: Segmented capsule */}
+          <div
+            className={cn(
+              "hidden items-center gap-0.5 rounded-full border p-1 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:flex",
+              scrolled
+                ? "border-[var(--line-strong)] bg-[#141416]/90 shadow-[0_8px_30px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(244,244,245,0.08)]"
+                : "border-[var(--line-strong)] bg-[#141416]/75 shadow-[0_6px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(244,244,245,0.06)]"
+            )}
+          >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href
               return (
@@ -123,61 +146,62 @@ export function LandingNav() {
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "title-4 relative rounded-md py-1 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink)]",
-                    isActive ? "text-[var(--ink)]" : "text-[var(--ink-muted)]"
+                    "title-4 rounded-full px-3.5 py-1.5 whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]",
+                    isActive
+                      ? "bg-[#f4f4f5]/[0.11] text-[var(--ink)] shadow-[inset_0_1px_0_rgba(244,244,245,0.14)]"
+                      : "text-[var(--ink-muted)] hover:bg-white/[0.04] hover:text-[var(--ink)]"
                   )}
                 >
                   {link.label}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute inset-x-0 -bottom-0.5 h-px rounded-full bg-[var(--ink)] transition-opacity duration-300",
-                      isActive ? "opacity-100" : "opacity-0"
-                    )}
-                  />
                 </a>
               )
             })}
           </div>
 
-          <div className="hidden items-center gap-3 md:flex">
+          {/* Right: Actions */}
+          <div className="hidden flex-1 items-center justify-end gap-2 md:flex">
             <Link
               href="/sign-in"
-              className="button-sm rounded-lg px-3 py-2 text-[var(--ink-muted)] transition-colors duration-300 hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+              className="button-sm rounded-full px-3.5 py-1.5 text-[var(--ink-muted)] transition-[color,background-color] duration-200 hover:bg-white/[0.05] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
             >
-              Login
+              Log in
             </Link>
             <Link
               href="/sign-up"
-              className="button-sm inline-flex items-center gap-1 rounded-lg bg-[var(--ink)] px-3 py-2 text-[var(--surface)] transition-[background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+              className="group button-sm inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-1.5 text-[var(--surface)] shadow-[0_1px_2px_rgba(0,0,0,0.4)] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
             >
               Get started
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
+          {/* Mobile toggle */}
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="mobile-nav-panel"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line)] text-[var(--ink)] transition-colors duration-300 hover:border-[var(--line-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] md:hidden"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[#141416]/80 text-[var(--ink)] backdrop-blur-md transition-colors duration-200 hover:bg-[#1c1c1f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] md:hidden"
           >
             <span
               className={cn(
-                "absolute h-0.5 w-4 rounded-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                "absolute h-px w-4 bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 menuOpen ? "rotate-45" : "-translate-y-1.5"
               )}
             />
             <span
               className={cn(
-                "absolute h-0.5 w-4 rounded-full bg-current transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                "absolute h-px w-4 bg-current transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 menuOpen ? "opacity-0" : "opacity-100"
               )}
             />
             <span
               className={cn(
-                "absolute h-0.5 w-4 rounded-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                "absolute h-px w-4 bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 menuOpen ? "-rotate-45" : "translate-y-1.5"
               )}
             />
@@ -187,50 +211,62 @@ export function LandingNav() {
 
       {/* Full-height mobile menu panel */}
       <div
+        id="mobile-nav-panel"
         aria-hidden={!menuOpen}
         className={cn(
-          "fixed inset-0 z-40 flex flex-col justify-between bg-[#0e0e10]/95 px-6 pt-24 pb-10 backdrop-blur-xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden",
+          "fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-between bg-[#0e0e10]/95 px-5 pt-6 pb-8 backdrop-blur-xl transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden",
           menuOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
         )}
       >
-        <nav aria-label="Mobile navigation" className="flex flex-col gap-4">
-          {NAV_LINKS.map((link, idx) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              style={{
-                transitionDelay: menuOpen ? `${Math.min(idx * 60, 360)}ms` : "0ms",
-              }}
-              className={cn(
-                "heading-5 border-b border-[var(--line)] pb-4 text-[var(--ink)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                menuOpen
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-6 opacity-0"
-              )}
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Mobile navigation" className="flex flex-col">
+          {NAV_LINKS.map((link, idx) => {
+            const isActive = activeSection === link.href
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                aria-current={isActive ? "true" : undefined}
+                style={{
+                  transitionDelay: menuOpen ? `${Math.min(idx * 45, 225)}ms` : "0ms",
+                }}
+                className={cn(
+                  "title-2 flex items-center justify-between border-b border-[var(--line)] py-4 transition-[opacity,transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  isActive ? "text-[var(--ink)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]",
+                  menuOpen
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-3 opacity-0"
+                )}
+              >
+                <span>{link.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--teal)]"
+                  />
+                )}
+              </a>
+            )
+          })}
         </nav>
 
         <div className="flex flex-col gap-3">
           <Link
             href="/sign-in"
             onClick={() => setMenuOpen(false)}
-            className="button-md flex min-h-11 items-center justify-center rounded-xl border border-[var(--line-strong)] px-3 py-2 text-[var(--ink)] transition-colors duration-300 hover:bg-[#141416] active:scale-[0.98]"
+            className="button-md flex min-h-11 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[#141416]/70 px-4 py-2.5 text-[var(--ink)] transition-colors duration-200 hover:bg-white/[0.06] active:scale-[0.98]"
           >
-            Login
+            Log in
           </Link>
           <Link
             href="/sign-up"
             onClick={() => setMenuOpen(false)}
-            className="button-md flex min-h-11 items-center justify-center gap-1 rounded-xl bg-[var(--ink)] px-3 py-2 text-[var(--surface)] transition-[background-color,transform] duration-300 hover:bg-white active:scale-[0.98]"
+            className="button-md flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-2.5 text-[var(--surface)] transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.98]"
           >
             Get started
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

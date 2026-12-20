@@ -56,6 +56,20 @@
       "source": "clerk/skills",
       "sourceType": "github"
     },
+    "figma-designer": {
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "computedHash": "7dd0425720ec529650af8fc6840eb7c02ae1721dd895dcfbc68b4c741658f607",
+      "skillPath": "skills/figma-designer/SKILL.md",
+      "source": "elayadesign/ai-design-skills",
+      "sourceType": "github"
+    },
+    "landing-page-design": {
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "computedHash": "98fa8463d5fc56f969d52f24512366d66655271080cb67b43ca0790d8e951bc6",
+      "skillPath": "skills/landing-page-design/SKILL.md",
+      "source": "elayadesign/ai-design-skills",
+      "sourceType": "github"
+    },
     "liveblocks-best-practices": {
       "commit": "8244adfb6c8f8444285a24a800437feb3e7efc65",
       "computedHash": "30e1ab5b88fa6fb183203ed7580b3f74057c480f66514416e7e2d9c62947feba",
@@ -306,6 +320,13 @@
       "computedHash": "7a4a6baf8349936545957582e02d3112ef1bb58a0ccd925e1290449a3c411093",
       "skillPath": "skills-legacy/sentry-tanstack-start-sdk/SKILL.md",
       "source": "getsentry/sentry-for-ai",
+      "sourceType": "github"
+    },
+    "web-design": {
+      "commit": "22a4f482cc4caa2394391c0c31ff0aefd1908774",
+      "computedHash": "f3c7348160f8a870a3274386b4ec78cbed1db46d7bf11340138e28594f4d86f9",
+      "skillPath": "SKILL.md",
+      "source": "xiaopu-ai/web-design",
       "sourceType": "github"
     },
     "yjs-best-practices": {
