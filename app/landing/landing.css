@@ -1,0 +1,317 @@
+/* Relay Landing Page Design System
+ * Anchored in DEMO_STYLE.md + landing-page-design + web-design skills.
+ * Strict monochrome + teal palette:
+ *   1. --surface: #0e0e10
+ *   2. --surface-elevated: #141416
+ *   3. --ink: #f4f4f5
+ *   4. --accent: #000000 (pure black accent with crisp border)
+ *   5. --teal: #2dd4bf (success / collab)
+ */
+
+.relay-landing {
+  --surface: #0e0e10;
+  --surface-elevated: #141416;
+  --ink: #f4f4f5;
+  --ink-muted: rgba(244, 244, 245, 0.62);
+  --ink-subtle: rgba(244, 244, 245, 0.4);
+  --line: rgba(244, 244, 245, 0.08);
+  --line-strong: rgba(244, 244, 245, 0.14);
+  --accent: #000000;
+  --accent-ink: #f4f4f5;
+  --accent-border: rgba(244, 244, 245, 0.28);
+  --accent-rgb: 244, 244, 245;
+  --teal: #2dd4bf;
+  --teal-rgb: 45, 212, 191;
+  --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* Faint dot-grid matching DEMO_STYLE.md workspace scenes */
+.dot-grid {
+  background-image: radial-gradient(
+    rgba(244, 244, 245, 0.085) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Subtle corner ambient glow for hero & final CTA (neutral monochrome) */
+.ambient-glow-amber {
+  background: radial-gradient(
+    circle,
+    rgba(244, 244, 245, 0.08) 0%,
+    rgba(244, 244, 245, 0.02) 42%,
+    transparent 72%
+  );
+  animation: relay-glow-pulse 7s var(--ease-weighted) infinite alternate;
+}
+
+@keyframes relay-glow-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* Hero heading left-to-right text gradient per landing-page-design B5 */
+.hero-heading-gradient {
+  background-image: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Named text styles from landing-page-design B1 (Tailwind default scale only) */
+.heading-1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .heading-1 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+@media (min-width: 1024px) {
+  .heading-1 {
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+}
+
+.heading-2 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .heading-2 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+.heading-3 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .heading-3 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+/* Scroll reveal states */
+.relay-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 650ms var(--ease-weighted),
+    transform 650ms var(--ease-weighted);
+}
+.relay-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* SpotlightCard (web-design skill) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-weighted);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(244, 244, 245, 0.08),
+    transparent 45%
+  );
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Pure CSS marquee for stack strip */
+.stack-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: relay-marquee 32s linear infinite;
+}
+.stack-marquee:hover .stack-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes relay-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Hero stage stylized cursor drift animations (transform only) */
+@keyframes agent-cursor-glide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(150px, 28px, 0);
+  }
+  66% {
+    transform: translate3d(310px, 6px, 0);
+  }
+}
+
+@keyframes collab-cursor-glide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-44px, -22px, 0);
+  }
+}
+
+.agent-cursor-motion {
+  animation: agent-cursor-glide 10s var(--ease-weighted) infinite;
+}
+.collab-cursor-motion {
+  animation: collab-cursor-glide 8s var(--ease-weighted) infinite;
+}
+
+/* Subtle hero video frame float/settle animation */
+.hero-video-frame {
+  animation: hero-video-float 9s var(--ease-weighted) infinite;
+}
+@keyframes hero-video-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .relay-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .tagline-word {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .ambient-glow-amber,
+  .stack-marquee-track,
+  .agent-cursor-motion,
+  .collab-cursor-motion,
+  .hero-video-frame {
+    animation: none !important;
+  }
+  .spotlight-card::before {
+    display: none;
+  }
+}
